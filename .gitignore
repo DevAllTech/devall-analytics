@@ -134,3 +134,7 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# DevAll deviceId (gerado em runtime/testes no Node)
+.devall-device-id
+**/.devall-device-id
