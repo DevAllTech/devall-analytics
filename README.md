@@ -63,6 +63,40 @@ await trackEvent({
 })
 ```
 
+O `deviceInfo` e o `deviceId` (persistente por instalação) são preenchidos
+automaticamente. O `ip` é opcional e só é enviado quando informado.
+
+---
+
+## ⚙️ Configuração avançada
+
+Passe um segundo argumento no `init`:
+
+```ts
+import { init, trackEvent, flush } from "devall-analytics"
+
+init("SEU_TOKEN", {
+  baseUrl: "https://api-logs.suaempresa.com/api/v1", // self-hosted / staging
+  enableBatch: true,      // agrupa eventos em /events/batch
+  batchSize: 20,          // flush automático a cada 20 eventos
+  flushInterval: 15000,   // ...ou a cada 15s
+  maxRetries: 3,          // tentativas em falha (backoff exponencial)
+  // httpClient: minhaInstanciaAxios, // injeção p/ testes
+})
+
+// Em modo batch, force o envio do que está na fila:
+await flush()
+```
+
+**Recursos:**
+
+- ✅ URL da API configurável (self-hosted / staging)
+- ✅ Retry automático com backoff exponencial (5xx e falhas de rede)
+- ✅ Modo batch (`/events/batch`) com flush por tamanho e por tempo
+- ✅ Truncamento automático de `message` em 500 caracteres
+- ✅ `deviceId` persistente (browser: localStorage, RN: AsyncStorage, Node: arquivo)
+- ✅ Instância `axios` injetável para testes
+
 ---
 
 ## 🎯 Tipos de Evento
