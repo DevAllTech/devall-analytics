@@ -42,7 +42,7 @@ export interface DevAllInitOptions {
   maxRetries?: number
 }
 
-const DEFAULT_BASE_URL = "https://api-logs.devalltech.com.br/api/v1"
+const DEFAULT_BASE_URL = "https://api-analytics.devalltech.dev/api/v1"
 const DEFAULT_BATCH_SIZE = 10
 const DEFAULT_FLUSH_INTERVAL = 30_000
 const DEFAULT_MAX_RETRIES = 3
