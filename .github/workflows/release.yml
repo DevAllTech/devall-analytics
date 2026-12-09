@@ -10,12 +10,16 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # Trusted Publishing (OIDC) do npm, sem token
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           registry-url: "https://registry.npmjs.org"
           cache: "npm"
 
@@ -40,7 +44,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Publish to npm
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted Publishing exige npm >= 11.5.1.
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      # Publicação em etapas: a versão fica em espera no npm até o Alan aprovar
+      # com 2FA em npmjs.com (o Trusted Publisher não tem "Allow npm publish").
+      - name: Stage on npm
+        run: npm stage publish --access public
