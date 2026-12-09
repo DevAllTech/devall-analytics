@@ -48,5 +48,7 @@ jobs:
       - name: Update npm
         run: npm install -g npm@latest
 
-      - name: Publish to npm
-        run: npm publish --access public
+      # Publicação em etapas: a versão fica em espera no npm até o Alan aprovar
+      # com 2FA em npmjs.com (o Trusted Publisher não tem "Allow npm publish").
+      - name: Stage on npm
+        run: npm stage publish --access public
