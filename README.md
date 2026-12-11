@@ -1,5 +1,7 @@
 # 📊 devall-analytics
 
+Dashboard e planos: https://analytics.devalltech.com.br
+
 **SDK oficial do DevAll Tech Analytics para aplicações JavaScript, TypeScript, React, React Native e Node.js.**  
 Monitore eventos, erros e comportamentos da sua aplicação com facilidade.
 

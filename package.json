@@ -28,6 +28,7 @@
     "telemetry",
     "devall"
   ],
+  "homepage": "https://analytics.devalltech.com.br",
   "repository": {
     "type": "git",
     "url": "https://github.com/DevAllTech/devall-analytics.git"
